@@ -25,7 +25,7 @@ jobs:
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
       - if: runner.os == 'Linux'
-        run: sudo apt-get update && sudo apt-get install -y libegl1 libxkbcommon0 libgl1 libpulse0 libxcb-cursor0
+        run: sudo apt-get update && sudo apt-get install -y libegl1 libxkbcommon0 libgl1 libpulse0 libxcb-cursor0 libva2 libva-drm2 libva-x11-2 libvdpau1
       - run: pip install -e ".[dev]"
       - run: pytest -q
         env: { QT_QPA_PLATFORM: offscreen }

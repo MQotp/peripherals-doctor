@@ -165,6 +165,11 @@ def test_quick_buttons_follow_the_hardware():
 
 def test_camera_dialog_without_a_camera_never_starts_one():
     from peripherals_doctor.gui.camera import CameraTestDialog, judge
+    assert judge(0, 0, 0) == "no-picture" and judge(10, 1, 1) == "black" and judge(10, 90, 40) == "ok"
+    try:
+        CameraTestDialog.check_available()
+    except (ImportError, OSError) as exc:  # the app shows a message instead of the dialog
+        pytest.skip(f"Qt Multimedia can't load here: {exc}")
     app = QtWidgets.QApplication.instance() or QtWidgets.QApplication([])
     dlg = CameraTestDialog()
     got = []

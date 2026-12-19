@@ -1051,7 +1051,13 @@ class MainWindow(QMainWindow):
 
     def open_camera_test(self) -> None:
         """Ask, switch the camera on for a few seconds with a preview, switch it off, record the result."""
-        from .camera import CameraTestDialog
+        try:
+            from .camera import CameraTestDialog
+            CameraTestDialog.check_available()
+        except (ImportError, OSError) as exc:
+            QMessageBox.information(self, "Camera test", "The camera test can't run on this computer because a "
+                                    f"system library is missing:\n\n{exc}")
+            return
         if self._thread and self._thread.isRunning():
             self.status.setText("Wait for the current check to finish, then test the camera.")
             return

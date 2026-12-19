@@ -103,6 +103,11 @@ class CameraTestDialog(QDialog):
     finished_test = Signal(object)  # CameraResult
     restart_requested = Signal()
 
+    @staticmethod
+    def check_available() -> None:
+        """Raises ImportError if Qt Multimedia can't load (e.g. a Linux system without libva)."""
+        from PySide6 import QtMultimedia  # noqa: F401
+
     def __init__(self, parent=None, can_restart: bool = False) -> None:
         super().__init__(parent)
         from PySide6.QtMultimedia import QMediaDevices
