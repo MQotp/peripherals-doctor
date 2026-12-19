@@ -50,7 +50,7 @@ jobs:
           else
             tar -C dist -czf "out/PeripheralsDoctor-$ver-linux-x86_64.tar.gz" PeripheralsDoctor
           fi
-      - uses: actions/attest-build-provenance@v2
+      - uses: actions/attest-build-provenance@v4
         with: { subject-path: "out/*" }
       - uses: actions/upload-artifact@v4
         with: { name: "dist-${{ runner.os }}", path: out/* }
