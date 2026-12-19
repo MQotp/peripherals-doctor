@@ -1,0 +1,21 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+.venv-build/
+venv/
+.venv-build/
+build/
+dist/
+*.spec
+*.spec.bak
+.pytest_cache/
+.ruff_cache/
+.env
+.env.*
+*.pem
+# reports may contain details about your machine
+peripherals-report-*.html
+peripherals-report-*.json
+# local copies of agent skills
+_skills/

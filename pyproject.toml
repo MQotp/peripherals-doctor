@@ -1,0 +1,60 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "peripherals-doctor"
+version = "0.5.0"
+description = "Find, test and restart failing laptop peripherals without rebooting - and explain what is broken and where."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Mahmoud" }]
+keywords = ["hardware", "diagnostics", "peripherals", "fingerprint", "device-manager", "laptop"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: Microsoft :: Windows",
+    "Operating System :: POSIX :: Linux",
+    "Operating System :: MacOS",
+    "Environment :: X11 Applications :: Qt",
+    "Topic :: System :: Hardware",
+]
+dependencies = ["PySide6>=6.6"]
+
+[project.urls]
+Homepage = "https://github.com/MQotp/peripherals-doctor"
+Issues = "https://github.com/MQotp/peripherals-doctor/issues"
+Changelog = "https://github.com/MQotp/peripherals-doctor/blob/main/CHANGELOG.md"
+
+[project.optional-dependencies]
+camera = ["opencv-python-headless>=4.8"]
+dev = ["pytest>=8", "ruff>=0.6", "pyinstaller>=6.6"]
+
+[project.scripts]
+peripherals-doctor-cli = "peripherals_doctor.cli:main"
+
+[project.gui-scripts]
+peripherals-doctor = "peripherals_doctor.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+peripherals_doctor = ["assets/*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "B", "UP"]
+
+[tool.ruff.lint.per-file-ignores]
+# Embedded PowerShell and CSS read better on one line.
+"src/peripherals_doctor/platforms/windows.py" = ["E501"]
+"src/peripherals_doctor/report.py" = ["E501"]
+"tests/*" = ["E501"]

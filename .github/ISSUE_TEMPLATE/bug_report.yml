@@ -1,0 +1,34 @@
+name: Something is not detected or not fixed
+description: A device the app gets wrong, a fix that did not work, or a crash
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks! The quickest way to help: in the app choose **Export report > JSON data…** and attach the file.
+        It leaves out your computer's name and contains no personal files.
+  - type: input
+    id: laptop
+    attributes: {label: "Laptop or PC model", placeholder: "Lenovo ThinkPad P51"}
+    validations: {required: true}
+  - type: dropdown
+    id: os
+    attributes:
+      label: System
+      options: ["Windows 11", "Windows 10", "macOS", "Linux (say which below)"]
+    validations: {required: true}
+  - type: input
+    id: version
+    attributes: {label: "Peripherals Doctor version", description: "Shown in the window title", placeholder: "0.5.0"}
+    validations: {required: true}
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what did you expect?
+      placeholder: "The fingerprint reader stops after sleep. 'Fingerprint' said it was fixed, but Windows Hello still doesn't react."
+    validations: {required: true}
+  - type: textarea
+    id: report
+    attributes:
+      label: Report and log
+      description: Drag the exported JSON report here, and paste anything useful from **Show log**.

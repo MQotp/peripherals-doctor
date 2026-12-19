@@ -1,0 +1,15 @@
+name: Idea for a fix or a check
+description: A peripheral problem the app should detect or fix
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: The everyday problem
+      placeholder: "My touchpad stops scrolling after I unplug the dock."
+    validations: {required: true}
+  - type: textarea
+    id: today
+    attributes:
+      label: How you fix it today
+      placeholder: "Device Manager > disable and enable the touchpad, or reboot."
